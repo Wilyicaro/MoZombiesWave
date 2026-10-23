@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mozombies_wave:item/zombie_creeper_spawn_egg"
+  }
+}

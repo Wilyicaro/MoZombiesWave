@@ -1,0 +1,22 @@
+{
+  "refmap": "mozombies_wave.refmap.json",
+  "required": true,
+  "package": "wily.mozombieswave.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    //? if >=1.21.5 {
+    /*"base.AgeableMobRendererAccessor"
+    *///?}
+  ],
+  "mixins": [
+    "base.AbstractSkeletonMixin",
+    "base.CreeperMixin",
+    "base.GiantMixin",
+    "base.MobSpawnSettingsAccessor",
+    "base.SpiderMixin",
+    "base.ZombieMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
