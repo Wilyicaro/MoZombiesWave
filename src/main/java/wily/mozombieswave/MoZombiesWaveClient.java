@@ -93,9 +93,9 @@ public class MoZombiesWaveClient {
 			}
 		});
 		//? if <1.21.5 {
-		FactoryAPIClient.registerEntityRenderer(MoZombiesRegistries.ZOMBIE_DWARF, ctx -> new MoZombieRenderer<>(ctx, "zombie_pa", ZombieDwarfModel.DWARF, ZombieDwarfModel.DWARF_OUTER_ARMOR, ZombieDwarfModel.DWARF_INNER_ARMOR, ZombieDwarfModel::new));
+		FactoryAPIClient.registerEntityRenderer(MoZombiesRegistries.ZOMBIE_DWARF, ctx -> MoZombiesOptions.oldDwarfZombieModel.get() ? new MoZombieRenderer<>(ctx, "zombie_dwarf") : new MoZombieRenderer<>(ctx, "zombie_dwarf", ZombieDwarfModel.DWARF, ZombieDwarfModel.DWARF_OUTER_ARMOR, ZombieDwarfModel.DWARF_INNER_ARMOR, ZombieDwarfModel::new));
 		 //?} else if <1.21.10 {
-		/*FactoryAPIClient.registerEntityRenderer(MoZombiesRegistries.ZOMBIE_DWARF, ctx -> new MoZombieRenderer<>(ctx, "zombie_dwarf", ZombieDwarfModel.DWARF, ZombieDwarfModel.DWARF_BABY,  ZombieDwarfModel.DWARF_OUTER_ARMOR, ZombieDwarfModel.DWARF_INNER_ARMOR, ZombieDwarfModel.DWARF_BABY_OUTER_ARMOR, ZombieDwarfModel.DWARF_BABY_INNER_ARMOR, ZombieDwarfModel::new));
+		/*FactoryAPIClient.registerEntityRenderer(MoZombiesRegistries.ZOMBIE_DWARF, ctx -> MoZombiesOptions.oldDwarfZombieModel.get() ? new MoZombieRenderer<>(ctx, "zombie_dwarf") : new MoZombieRenderer<>(ctx, "zombie_dwarf", ZombieDwarfModel.DWARF, ZombieDwarfModel.DWARF_BABY,  ZombieDwarfModel.DWARF_OUTER_ARMOR, ZombieDwarfModel.DWARF_INNER_ARMOR, ZombieDwarfModel.DWARF_BABY_OUTER_ARMOR, ZombieDwarfModel.DWARF_BABY_INNER_ARMOR, ZombieDwarfModel::new));
 		 *///?} else {
 		/*FactoryAPIClient.registerEntityRenderer(MoZombiesRegistries.ZOMBIE_DWARF, ctx ->  MoZombiesOptions.oldDwarfZombieModel.get() ? new MoZombieRenderer<>(ctx, "zombie_dwarf") : new MoZombieRenderer<>(ctx, "zombie_dwarf", ZombieDwarfModel.DWARF, ZombieDwarfModel.DWARF_BABY,  ZombieDwarfModel.DWARF_ARMOR, ZombieDwarfModel.DWARF_BABY_ARMOR, ZombieDwarfModel::new));
 		*///?}
