@@ -12,28 +12,27 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 //?}
 //? if >=1.21.5 {
-/*import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.ArmorModelSet;
-import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
+/*import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
-import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import wily.mozombieswave.MoZombiesWaveClient;
 import wily.mozombieswave.mixin.base.AgeableMobRendererAccessor;
+*///?}
+//? if >=1.21.10 {
+/*import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.ArmorModelSet;
 //? if <26.1 {
 import net.minecraft.client.renderer.state.CameraRenderState;
 //?} else {
 /^import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.resources.model.EquipmentClientInfo;
 ^///?}
 *///?}
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
 import wily.mozombieswave.MoZombiesWave;
 import wily.mozombieswave.entity.Survivor;
 

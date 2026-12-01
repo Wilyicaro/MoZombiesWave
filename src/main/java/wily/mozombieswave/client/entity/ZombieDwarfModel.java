@@ -68,7 +68,7 @@ public class ZombieDwarfModel extends ZombieModel<ZombieDwarf> {
                 .texOffs(24, 2).addBox(2.0F, 0.0F, -4.0F, 1.0F, 3.0F, 1.0F, new CubeDeformation(0F)), PartPose.offset(0.0F, 4.0F, 0.0F));
 
 
-        /*? if <1.21.9 {*/partdefinition/*?} else {*//*head*//*?}*/.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, 4.0F, 0.0F));
+        /*? if <1.21.5 {*/partdefinition/*?} else {*//*head*//*?}*/.addOrReplaceChild("hat", CubeListBuilder.create().texOffs(32, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, 4.0F, 0.0F));
 
         partdefinition.addOrReplaceChild("body", CubeListBuilder.create().texOffs(16, 16).addBox(-4.0F, -5.0F, -2.0F, 8.0F, 10.0F, 4.0F, cubeDeformation), PartPose.offset(0.0F, 9.0F, 0.0F));
 
