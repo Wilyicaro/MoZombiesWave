@@ -10,6 +10,9 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 //? if >=1.21.10 {
 /*import net.minecraft.client.renderer.entity.ArmorModelSet;
 *///?}
+//? if >=26.1 {
+/*import net.minecraft.client.resources.model.EquipmentClientInfo;
+*///?}
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;

@@ -18,7 +18,6 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 /*import net.minecraft.client.renderer.entity.ArmorModelSet;
  *///?}
 import net.minecraft.client.renderer.entity.CreeperRenderer;
-import net.minecraft.resources.ResourceLocation;
 import wily.factoryapi.FactoryAPIClient;
 import wily.mozombieswave.client.MoZombiesOptions;
 import wily.mozombieswave.client.entity.MoZombieRenderer;
@@ -44,17 +43,29 @@ public class MoZombiesWaveClient {
 		ZombieDwarfModel.DWARF_ARMOR.putFrom(armorModelSet, builder);
 		*///?}
 		//? if >=1.21.5 {
-		/*FactoryAPIClient.registerLayerDefinition(ZombieDwarfModel.DWARF_BABY, () -> ZombieDwarfModel.createBodyLayer(new CubeDeformation(0), 64).apply(HumanoidModel.BABY_TRANSFORMER));
+		/*//? if >=26.1 {
+		/^FactoryAPIClient.registerLayerDefinition(ZombieDwarfModel.DWARF_BABY, () -> net.minecraft.client.model.monster.zombie.BabyZombieModel.createBodyLayer(new CubeDeformation(0)));
+		^///?} else {
+		FactoryAPIClient.registerLayerDefinition(ZombieDwarfModel.DWARF_BABY, () -> ZombieDwarfModel.createBodyLayer(new CubeDeformation(0), 64).apply(HumanoidModel.BABY_TRANSFORMER));
+		//?}
 		//? if <1.21.10 {
 		FactoryAPIClient.registerLayerDefinition(ZombieDwarfModel.DWARF_BABY_INNER_ARMOR, () -> ZombieDwarfModel.createBodyLayer(new CubeDeformation(0.5f), 32).apply(HumanoidModel.BABY_TRANSFORMER));
 		FactoryAPIClient.registerLayerDefinition(ZombieDwarfModel.DWARF_BABY_OUTER_ARMOR, () -> ZombieDwarfModel.createBodyLayer(new CubeDeformation(1.0f), 32).apply(HumanoidModel.BABY_TRANSFORMER));
-		//?} else {
+		//?} else if <26.1 {
 		/^ArmorModelSet<LayerDefinition> babyDwarfArmorSet = armorModelSet.map(layerDefinition -> layerDefinition.apply(HumanoidModel.BABY_TRANSFORMER));
 		ZombieDwarfModel.DWARF_BABY_ARMOR.putFrom(babyDwarfArmorSet, builder);
-		builder.build().forEach((location, definition) -> FactoryAPIClient.registerLayerDefinition(location, () -> definition));
+		^///?} else {
+		/^ArmorModelSet<LayerDefinition> babyDwarfArmorSet = ZombieDwarfModel.createBabyArmorMeshSet(new CubeDeformation(-0.1F, 0.5F, 0.3F), new CubeDeformation(-0.1F, 0.5F, 0.3F)).map((meshDefinition) -> LayerDefinition.create(meshDefinition, 64, 64));
+		ZombieDwarfModel.DWARF_BABY_ARMOR.putFrom(babyDwarfArmorSet, builder);
 		^///?}
 		FactoryAPIClient.registerLayerDefinition(SurvivorRenderer.SURVIVOR_BABY, () -> LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, false), 64, 64).apply(HumanoidModel.BABY_TRANSFORMER));
 		FactoryAPIClient.registerLayerDefinition(SurvivorRenderer.SURVIVOR_SLIM_BABY, () -> LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, true), 64, 64).apply(HumanoidModel.BABY_TRANSFORMER));
+		//? if >=1.21.10 {
+		/^ArmorModelSet<LayerDefinition> survivorBabyArmorSet = HumanoidModel.createArmorMeshSet(new CubeDeformation(0.5f), new CubeDeformation(1.0f)).map((meshDefinition) -> LayerDefinition.create(meshDefinition, 64, 32)).map(layerDefinition -> layerDefinition.apply(HumanoidModel.BABY_TRANSFORMER));
+		SurvivorRenderer.SURVIVOR_BABY_ARMOR.putFrom(survivorBabyArmorSet, builder);
+		SurvivorRenderer.SURVIVOR_SLIM_BABY_ARMOR.putFrom(survivorBabyArmorSet, builder);
+		builder.build().forEach((location, definition) -> FactoryAPIClient.registerLayerDefinition(location, () -> definition));
+		^///?}
 		*///?}
 		FactoryAPIClient.registerEntityRenderer(MoZombiesRegistries.DISCO_ZOMBIE, ctx -> new MoZombieRenderer<>(ctx, "disco_zombie"));
 		FactoryAPIClient.registerEntityRenderer(MoZombiesRegistries.NETHER_ZOMBIE, ctx -> new MoZombieRenderer<>(ctx, "nether_zombie"));
@@ -89,4 +100,14 @@ public class MoZombiesWaveClient {
 		/*FactoryAPIClient.registerEntityRenderer(MoZombiesRegistries.ZOMBIE_DWARF, ctx ->  MoZombiesOptions.oldDwarfZombieModel.get() ? new MoZombieRenderer<>(ctx, "zombie_dwarf") : new MoZombieRenderer<>(ctx, "zombie_dwarf", ZombieDwarfModel.DWARF, ZombieDwarfModel.DWARF_BABY,  ZombieDwarfModel.DWARF_ARMOR, ZombieDwarfModel.DWARF_BABY_ARMOR, ZombieDwarfModel::new));
 		*///?}
 	}
+
+	//? if >=1.21.10 {
+	/*public static ArmorModelSet<ModelLayerLocation> createArmorModelSet(net.minecraft.resources.ResourceLocation location) {
+		return new ArmorModelSet<>(
+				new ModelLayerLocation(location, "helmet"),
+				new ModelLayerLocation(location, "chestplate"),
+				new ModelLayerLocation(location, "leggings"),
+				new ModelLayerLocation(location, "boots"));
+	}
+	*///?}
 }

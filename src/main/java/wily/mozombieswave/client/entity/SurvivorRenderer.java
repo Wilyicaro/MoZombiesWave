@@ -5,6 +5,7 @@ import net.minecraft.client.model.HumanoidModel;
 //? if <1.21.5 {
 import net.minecraft.client.model.PlayerModel;
 //?}
+import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
 //? if <26.2 {
@@ -12,11 +13,20 @@ import net.minecraft.client.renderer.MultiBufferSource;
 //?}
 //? if >=1.21.5 {
 /*import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.ArmorModelSet;
+import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
+import net.minecraft.data.AtlasIds;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import wily.mozombieswave.MoZombiesWaveClient;
 import wily.mozombieswave.mixin.base.AgeableMobRendererAccessor;
 //? if <26.1 {
 import net.minecraft.client.renderer.state.CameraRenderState;
 //?} else {
 /^import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
 ^///?}
 *///?}
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -79,7 +89,11 @@ public class SurvivorRenderer extends HumanoidMobRenderer<Survivor, PlayerModel<
     public static final net.minecraft.resources.ResourceLocation TEXTURE_WILY = MoZombiesWave.identifier("textures/entity/survivor_wily.png");
 
     public static final ModelLayerLocation SURVIVOR_BABY = new ModelLayerLocation(MoZombiesWave.identifier("survivor_baby"), "main");;
-    public static final ModelLayerLocation SURVIVOR_SLIM_BABY = new ModelLayerLocation(MoZombiesWave.identifier("survivor_slim_baby"), "main");;
+    public static final ModelLayerLocation SURVIVOR_SLIM_BABY = new ModelLayerLocation(MoZombiesWave.identifier("survivor_slim_baby"), "main");
+    //? if >=1.21.10 {
+    /^public static final ArmorModelSet<ModelLayerLocation> SURVIVOR_BABY_ARMOR = MoZombiesWaveClient.createArmorModelSet(MoZombiesWave.identifier("survivor_baby_armor"));
+    public static final ArmorModelSet<ModelLayerLocation> SURVIVOR_SLIM_BABY_ARMOR = MoZombiesWaveClient.createArmorModelSet(MoZombiesWave.identifier("survivor_slim_baby_armor"));
+    ^///?}
 
     private final HumanoidModel<SurvivorRenderState> slimModel;
     private final HumanoidModel<SurvivorRenderState> originalModel;
@@ -102,14 +116,32 @@ public class SurvivorRenderer extends HumanoidMobRenderer<Survivor, PlayerModel<
             }
         });
         //?} else {
-        /^var layer = new HumanoidArmorLayer<>(this, ModelLayers.PLAYER_ARMOR.map((location) -> new HumanoidModel<>(ctx.bakeLayer(location))), ModelLayers.ZOMBIE_BABY_ARMOR.map((location) -> new HumanoidModel<>(ctx.bakeLayer(location))), ctx.getEquipmentRenderer());
-        var slimLayer = new HumanoidArmorLayer<>(this, ModelLayers.PLAYER_SLIM_ARMOR.map((location) -> new HumanoidModel<>(ctx.bakeLayer(location))), ModelLayers.ZOMBIE_BABY_ARMOR.map((location) -> new HumanoidModel<>(ctx.bakeLayer(location))), ctx.getEquipmentRenderer());
+        /^var layer = new HumanoidArmorLayer<>(this, ModelLayers.PLAYER_ARMOR.map((location) -> new HumanoidModel<>(ctx.bakeLayer(location))), SURVIVOR_BABY_ARMOR.map((location) -> new HumanoidModel<>(ctx.bakeLayer(location))), ctx.getEquipmentRenderer());
+        var slimLayer = new HumanoidArmorLayer<>(this, ModelLayers.PLAYER_SLIM_ARMOR.map((location) -> new HumanoidModel<>(ctx.bakeLayer(location))), SURVIVOR_SLIM_BABY_ARMOR.map((location) -> new HumanoidModel<>(ctx.bakeLayer(location))), ctx.getEquipmentRenderer());
         this.addLayer(new RenderLayer<>(this) {
-
             @Override
             public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, SurvivorRenderState entityRenderState, float f, float g) {
                 (entityRenderState.variant.isSlim() ? slimLayer : layer).submit(poseStack, submitNodeCollector, i, entityRenderState, f, g);
             }
+        });
+        ^///?}
+        //? if >=26.1 {
+        /^//I really hate doing workarounds like this, but baby textures for survivor mobs don't seem right for me
+        ((MutableHumanoidArmorLayer)layer).setLayerTypeOverride(MutableHumanoidArmorLayer.ADULT_TO_BABY_ARMOR_LAYER);
+        ((MutableHumanoidArmorLayer)slimLayer).setLayerTypeOverride(MutableHumanoidArmorLayer.ADULT_TO_BABY_ARMOR_LAYER);
+        this.layers.replaceAll(renderLayer -> {
+            if (renderLayer instanceof ItemInHandLayer<SurvivorRenderState, HumanoidModel<SurvivorRenderState>>) {
+                return new RenderLayer<>(this) {
+                    @Override
+                    public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, SurvivorRenderState state, float yRot, float xRot) {
+                        boolean oldBabyState = state.isBaby;
+                        state.isBaby = false;
+                        renderLayer.submit(poseStack, submitNodeCollector, lightCoords, state, yRot, xRot);
+                        state.isBaby = oldBabyState;
+                    }
+                };
+            }
+            return renderLayer;
         });
         ^///?}
     }

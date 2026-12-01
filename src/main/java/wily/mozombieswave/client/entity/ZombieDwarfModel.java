@@ -18,6 +18,7 @@ import net.minecraft.client.model.geom.builders.*;
 /*import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 *///?}
 import wily.mozombieswave.MoZombiesWave;
+import wily.mozombieswave.MoZombiesWaveClient;
 import wily.mozombieswave.entity.ZombieDwarf;
 
 import java.util.Set;
@@ -38,21 +39,21 @@ public class ZombieDwarfModel extends ZombieModel<ZombieDwarf> {
     public static final ModelLayerLocation DWARF_BABY_INNER_ARMOR = new ModelLayerLocation(MoZombiesWave.identifier("zombie_dwarf_baby_inner_armor"), "main");
     public static final ModelLayerLocation DWARF_BABY_OUTER_ARMOR = new ModelLayerLocation(MoZombiesWave.identifier("zombie_dwarf_baby_outer_armor"), "main");
     //?} else {
-    /*public static ArmorModelSet<ModelLayerLocation> createArmorModelSet(net.minecraft.resources.ResourceLocation location) {
-        return new ArmorModelSet<>(
-                new ModelLayerLocation(location, "helmet"),
-                new ModelLayerLocation(location, "chestplate"),
-                new ModelLayerLocation(location, "leggings"),
-                new ModelLayerLocation(location, "boots"));
-    }
-    public static final ArmorModelSet<ModelLayerLocation> DWARF_ARMOR = createArmorModelSet(MoZombiesWave.identifier("zombie_dwarf_armor"));
-    public static final ArmorModelSet<ModelLayerLocation> DWARF_BABY_ARMOR = createArmorModelSet(MoZombiesWave.identifier("zombie_dwarf_baby_armor"));
+    /*public static final ArmorModelSet<ModelLayerLocation> DWARF_ARMOR = MoZombiesWaveClient.createArmorModelSet(MoZombiesWave.identifier("zombie_dwarf_armor"));
+    public static final ArmorModelSet<ModelLayerLocation> DWARF_BABY_ARMOR = MoZombiesWaveClient.createArmorModelSet(MoZombiesWave.identifier("zombie_dwarf_baby_armor"));
 
 
     public static ArmorModelSet<MeshDefinition> createArmorMeshSet(CubeDeformation cubeDeformation, CubeDeformation cubeDeformation2) {
         return createArmorMeshSet(ZombieDwarfModel::createMesh, /^? if >=26.1 {^//^ADULT_ARMOR_PARTS_PER_SLOT, ^//^?}^/cubeDeformation, cubeDeformation2);
     }
     *///?}
+
+    //? if >=26.1 {
+    /*public static ArmorModelSet<MeshDefinition> createBabyArmorMeshSet(CubeDeformation cubeDeformation, CubeDeformation cubeDeformation2) {
+        return createBabyArmorMeshSet(cubeDeformation, cubeDeformation2, PartPose.ZERO);
+    }
+    *///?}
+
     public ZombieDwarfModel(ModelPart root) {
         super(root);
     }
